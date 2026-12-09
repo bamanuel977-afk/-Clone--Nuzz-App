@@ -1,0 +1,48 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Default deny all storage access
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    // Post images: authenticated read, owner-only write with MIME & 12MB size validation
+    match /users/{userId}/posts/{postId}/images/{mediaId} {
+      allow read: if isSignedIn();
+      allow create, update: if isOwner(userId)
+        && request.resource != null
+        && request.resource.size <= 12 * 1024 * 1024
+        && request.resource.contentType.matches('image/.*');
+      allow delete: if isOwner(userId);
+    }
+
+    // Post video thumbnails: authenticated read, owner-only write <= 5MB image
+    match /users/{userId}/posts/{postId}/thumbnails/{mediaId} {
+      allow read: if isSignedIn();
+      allow create, update: if isOwner(userId)
+        && request.resource != null
+        && request.resource.size <= 5 * 1024 * 1024
+        && request.resource.contentType.matches('image/.*');
+      allow delete: if isOwner(userId);
+    }
+
+    // Post videos: authenticated read, owner-only write with MIME & 50MB size validation
+    match /users/{userId}/posts/{postId}/videos/{mediaId} {
+      allow read: if isSignedIn();
+      allow create, update: if isOwner(userId)
+        && request.resource != null
+        && request.resource.size <= 50 * 1024 * 1024
+        && request.resource.contentType.matches('video/.*');
+      allow delete: if isOwner(userId);
+    }
+  }
+}

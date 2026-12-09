@@ -1,0 +1,420 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account profile, productivity stats, privacy settings, and app settings.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "username": { "type": "string" },
+        "bio": { "type": "string" },
+        "avatarUrl": { "type": "string" },
+        "coverUrl": { "type": "string" },
+        "privateAccount": { "type": "boolean" },
+        "totalFocusMinutes": { "type": "integer" },
+        "currentStreak": { "type": "integer" },
+        "longestStreak": { "type": "integer" },
+        "xp": { "type": "integer" },
+        "coins": { "type": "integer" },
+        "completedTasksCount": { "type": "integer" },
+        "dailyGoalMinutes": { "type": "integer" },
+        "floatingOverlayEnabled": { "type": "boolean" },
+        "developerModeEnabled": { "type": "boolean" },
+        "activeProject": { "type": "string" },
+        "autoStartBreak": { "type": "boolean" },
+        "darkThemeEnabled": { "type": "boolean" },
+        "themeMode": { "type": "string" },
+        "pcMediaServerUrl": { "type": "string" },
+        "autoplayVideos": { "type": "boolean" },
+        "focusStatus": { "type": "string", "enum": ["IDLE", "FOCUSING", "BREAK"] },
+        "currentFocusTitle": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "displayName", "username", "bio", "totalFocusMinutes", "currentStreak",
+        "longestStreak", "xp", "coins", "completedTasksCount", "dailyGoalMinutes",
+        "floatingOverlayEnabled", "developerModeEnabled", "activeProject", "autoStartBreak",
+        "focusStatus", "currentFocusTitle", "createdAt", "updatedAt"
+      ]
+    },
+    "PublicProfile": {
+      "title": "PublicProfile",
+      "description": "PII-free public productivity profile for leaderboards, social follows, private-account indicator, and live focus presence.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "username": { "type": "string" },
+        "bio": { "type": "string" },
+        "avatarUrl": { "type": "string" },
+        "coverUrl": { "type": "string" },
+        "privateAccount": { "type": "boolean" },
+        "weeklyFocusMinutes": { "type": "integer" },
+        "totalFocusMinutes": { "type": "integer" },
+        "currentStreak": { "type": "integer" },
+        "xp": { "type": "integer" },
+        "followerUids": { "type": "array" },
+        "followersCount": { "type": "integer" },
+        "followingCount": { "type": "integer" },
+        "verified": { "type": "boolean" },
+        "focusStatus": { "type": "string", "enum": ["IDLE", "FOCUSING", "BREAK"] },
+        "currentFocusTitle": { "type": "string" },
+        "visibleOnLeaderboard": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "displayName", "username", "bio", "weeklyFocusMinutes", "totalFocusMinutes",
+        "currentStreak", "xp", "focusStatus", "currentFocusTitle", "visibleOnLeaderboard",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "FocusTask": {
+      "title": "FocusTask",
+      "description": "User task with priority, goal scope, subtasks, and linked focus minutes.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string" },
+        "priority": { "type": "string", "enum": ["LOW", "MEDIUM", "HIGH", "CRITICAL"] },
+        "goalScope": { "type": "string", "enum": ["DAILY", "WEEKLY", "MONTHLY"] },
+        "completed": { "type": "boolean" },
+        "dueDateEpochMs": { "type": "integer" },
+        "estimatedMinutes": { "type": "integer" },
+        "focusedMinutes": { "type": "integer" },
+        "recurring": { "type": "boolean" },
+        "subtasks": { "type": "array" },
+        "projectTag": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "title", "description", "category", "priority", "goalScope",
+        "completed", "dueDateEpochMs", "estimatedMinutes", "focusedMinutes",
+        "recurring", "subtasks", "projectTag", "createdAt", "updatedAt"
+      ]
+    },
+    "FocusSessionRecord": {
+      "title": "FocusSessionRecord",
+      "description": "Immutable completed or stopped focus session record for analytics and streaks.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "category": { "type": "string" },
+        "environment": { "type": "string" },
+        "plannedMinutes": { "type": "integer" },
+        "actualMinutes": { "type": "integer" },
+        "cyclesCompleted": { "type": "integer" },
+        "status": { "type": "string", "enum": ["COMPLETED", "STOPPED"] },
+        "linkedTaskId": { "type": "string" },
+        "projectTag": { "type": "string" },
+        "codingSession": { "type": "boolean" },
+        "xpEarned": { "type": "integer" },
+        "coinsEarned": { "type": "integer" },
+        "startedAtMs": { "type": "integer" },
+        "endedAtMs": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "title", "category", "environment", "plannedMinutes", "actualMinutes",
+        "cyclesCompleted", "status", "linkedTaskId", "projectTag", "codingSession",
+        "xpEarned", "coinsEarned", "startedAtMs", "endedAtMs", "createdAt"
+      ]
+    },
+    "VideoAnalysisRecord": {
+      "title": "VideoAnalysisRecord",
+      "description": "Saved Firebase AI Logic video understanding analysis with key takeaways and action items.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "videoTitle": { "type": "string" },
+        "promptUsed": { "type": "string" },
+        "summary": { "type": "string" },
+        "keyInsights": { "type": "array" },
+        "actionItems": { "type": "array" },
+        "timestamps": { "type": "array" },
+        "modelName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "videoTitle", "promptUsed", "summary", "keyInsights",
+        "actionItems", "timestamps", "modelName", "createdAt"
+      ]
+    },
+    "SocialPost": {
+      "title": "SocialPost",
+      "description": "Social feed post with ImageKit/local media attachments, likes, bookmarks, comments, shares, and edit state.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorUsername": { "type": "string" },
+        "authorAvatarUrl": { "type": "string" },
+        "verified": { "type": "boolean" },
+        "content": { "type": "string" },
+        "caption": { "type": "string" },
+        "postType": { "type": "string", "enum": ["FOCUS_MILESTONE", "TASK_COMPLETED", "VIDEO_INSIGHT", "DEVELOPER_UPDATE", "GENERAL"] },
+        "focusMinutesBadge": { "type": "integer" },
+        "visibility": { "type": "string", "enum": ["PUBLIC", "FOLLOWERS", "PRIVATE"] },
+        "mediaAttachments": { "type": "array" },
+        "hashtags": { "type": "array" },
+        "likesCount": { "type": "integer" },
+        "likedBy": { "type": "array" },
+        "bookmarkedBy": { "type": "array" },
+        "commentsCount": { "type": "integer" },
+        "sharesCount": { "type": "integer" },
+        "edited": { "type": "boolean" },
+        "reportsCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "authorId", "authorName", "authorUsername", "content", "postType",
+        "focusMinutesBadge", "visibility", "likesCount", "likedBy",
+        "commentsCount", "createdAt", "updatedAt"
+      ]
+    },
+    "PostComment": {
+      "title": "PostComment",
+      "description": "Comment or threaded reply on a social feed post with likes and @mentions.",
+      "type": "object",
+      "properties": {
+        "postId": { "type": "string" },
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorAvatarUrl": { "type": "string" },
+        "text": { "type": "string" },
+        "parentCommentId": { "type": "string" },
+        "replyToName": { "type": "string" },
+        "likedBy": { "type": "array" },
+        "likesCount": { "type": "integer" },
+        "mentions": { "type": "array" },
+        "postVisibility": { "type": "string", "enum": ["PUBLIC", "FOLLOWERS"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["postId", "authorId", "authorName", "text", "postVisibility", "createdAt"]
+    },
+    "StoryItem": {
+      "title": "StoryItem",
+      "description": "24-hour ephemeral photo, video, or text story with audience privacy, viewers, and reactions.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorUsername": { "type": "string" },
+        "authorAvatarUrl": { "type": "string" },
+        "mediaType": { "type": "string", "enum": ["IMAGE", "VIDEO"] },
+        "mediaUrl": { "type": "string" },
+        "thumbnailUrl": { "type": "string" },
+        "storageMode": { "type": "string", "enum": ["IMAGEKIT", "LOCAL_DEVICE", "PC_SERVER", "REMOTE_URL"] },
+        "imageKitFileId": { "type": "string" },
+        "overlayText": { "type": "string" },
+        "caption": { "type": "string" },
+        "backgroundHex": { "type": "string" },
+        "visibility": { "type": "string", "enum": ["PUBLIC", "FOLLOWERS", "CLOSE_FRIENDS"] },
+        "allowedViewerUids": { "type": "array" },
+        "viewerUids": { "type": "array" },
+        "viewsCount": { "type": "integer" },
+        "reactionsCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "expiresAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "authorId", "authorName", "authorUsername", "mediaType", "mediaUrl",
+        "visibility", "allowedViewerUids", "viewerUids", "viewsCount",
+        "reactionsCount", "createdAt", "expiresAt"
+      ]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "1:1 Direct Message conversation between two authenticated users.",
+      "type": "object",
+      "properties": {
+        "participantUids": { "type": "array" },
+        "participantNames": { "type": "object" },
+        "participantUsernames": { "type": "object" },
+        "participantAvatars": { "type": "object" },
+        "lastMessageText": { "type": "string" },
+        "lastMessageType": { "type": "string", "enum": ["TEXT", "IMAGE", "VIDEO", "SHARED_POST"] },
+        "lastSenderId": { "type": "string" },
+        "lastMessageAt": { "type": "string", "format": "date-time" },
+        "unreadCounts": { "type": "object" },
+        "typingUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "participantUids", "participantNames", "participantUsernames",
+        "lastMessageText", "lastMessageType", "lastSenderId",
+        "unreadCounts", "typingUids", "createdAt", "updatedAt"
+      ]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Real-time text, media, or shared-post message inside a 1:1 conversation.",
+      "type": "object",
+      "properties": {
+        "conversationId": { "type": "string" },
+        "participantUids": { "type": "array" },
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "messageType": { "type": "string", "enum": ["TEXT", "IMAGE", "VIDEO", "SHARED_POST"] },
+        "text": { "type": "string" },
+        "mediaUrl": { "type": "string" },
+        "sharedPostId": { "type": "string" },
+        "reactions": { "type": "object" },
+        "readBy": { "type": "array" },
+        "unsent": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "conversationId", "participantUids", "senderId", "senderName",
+        "messageType", "text", "reactions", "readBy", "unsent", "createdAt"
+      ]
+    },
+    "FollowRequest": {
+      "title": "FollowRequest",
+      "description": "Pending follow request targeting a private account.",
+      "type": "object",
+      "properties": {
+        "requesterId": { "type": "string" },
+        "targetId": { "type": "string" },
+        "requesterName": { "type": "string" },
+        "requesterUsername": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["requesterId", "targetId", "requesterName", "requesterUsername", "status", "createdAt"]
+    },
+    "BlockedUser": {
+      "title": "BlockedUser",
+      "description": "User blocked by the owner account.",
+      "type": "object",
+      "properties": {
+        "blockerId": { "type": "string" },
+        "blockedId": { "type": "string" },
+        "blockedName": { "type": "string" },
+        "blockedUsername": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["blockerId", "blockedId", "blockedName", "blockedUsername", "createdAt"]
+    },
+    "PostReport": {
+      "title": "PostReport",
+      "description": "User-submitted moderation report for a social post.",
+      "type": "object",
+      "properties": {
+        "postId": { "type": "string" },
+        "reporterId": { "type": "string" },
+        "reason": { "type": "string" },
+        "details": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["postId", "reporterId", "reason", "details", "createdAt"]
+    },
+    "UserReport": {
+      "title": "UserReport",
+      "description": "User-submitted moderation report against another user account.",
+      "type": "object",
+      "properties": {
+        "reportedUserId": { "type": "string" },
+        "reporterId": { "type": "string" },
+        "reason": { "type": "string" },
+        "details": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reportedUserId", "reporterId", "reason", "details", "createdAt"]
+    },
+    "StudyRoom": {
+      "title": "StudyRoom",
+      "description": "Collaborative focus room where members focus together.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "topic": { "type": "string" },
+        "leaderId": { "type": "string" },
+        "leaderName": { "type": "string" },
+        "visibility": { "type": "string", "enum": ["PUBLIC", "PRIVATE"] },
+        "memberUids": { "type": "array" },
+        "memberNames": { "type": "array" },
+        "activeDurationMinutes": { "type": "integer" },
+        "sessionActive": { "type": "boolean" },
+        "totalRoomMinutes": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "name", "topic", "leaderId", "leaderName", "visibility", "memberUids",
+        "memberNames", "activeDurationMinutes", "sessionActive", "totalRoomMinutes",
+        "createdAt", "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user account profile and settings owned strictly by userId."
+    },
+    "/users/{userId}/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/FocusTask" },
+      "description": "User-scoped tasks, goals, and subtasks."
+    },
+    "/users/{userId}/focus_sessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/FocusSessionRecord" },
+      "description": "User-scoped immutable history of completed and stopped focus sessions."
+    },
+    "/users/{userId}/video_analyses/{analysisId}": {
+      "schema": { "$ref": "#/entities/VideoAnalysisRecord" },
+      "description": "User-scoped video content analysis history."
+    },
+    "/users/{userId}/blocked/{blockedId}": {
+      "schema": { "$ref": "#/entities/BlockedUser" },
+      "description": "Owner-scoped list of blocked user accounts."
+    },
+    "/public_profiles/{userId}": {
+      "schema": { "$ref": "#/entities/PublicProfile" },
+      "description": "PII-free public profile for weekly leaderboards, follows, and focus presence."
+    },
+    "/posts/{postId}": {
+      "schema": { "$ref": "#/entities/SocialPost" },
+      "description": "Global, follower, and personal media social productivity feed posts."
+    },
+    "/posts/{postId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/PostComment" },
+      "description": "Comments, threaded replies, likes, and mentions on social posts."
+    },
+    "/stories/{storyId}": {
+      "schema": { "$ref": "#/entities/StoryItem" },
+      "description": "24-hour expiring stories with views and reactions subcollections."
+    },
+    "/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "Participant-isolated 1:1 direct messaging conversations."
+    },
+    "/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Real-time text, media, and shared-post messages."
+    },
+    "/follow_requests/{requestId}": {
+      "schema": { "$ref": "#/entities/FollowRequest" },
+      "description": "Pending follow requests for private accounts."
+    },
+    "/post_reports/{reportId}": {
+      "schema": { "$ref": "#/entities/PostReport" },
+      "description": "User-submitted post moderation reports."
+    },
+    "/user_reports/{reportId}": {
+      "schema": { "$ref": "#/entities/UserReport" },
+      "description": "User-submitted account moderation reports."
+    },
+    "/study_rooms/{roomId}": {
+      "schema": { "$ref": "#/entities/StudyRoom" },
+      "description": "Public and private collaborative study rooms."
+    }
+  }
+}

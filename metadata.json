@@ -1,0 +1,6 @@
+{
+  "name": "AmoF",
+  "description": "Social productivity, focus timer with floating overlay, tasks, study rooms, leaderboards, and Gemini AI coach with video analysis.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
